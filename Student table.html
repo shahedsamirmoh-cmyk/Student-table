@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>جدول بيانات الطلاب</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        th:first-child {
+            border-top-right-radius: 10px;
+        }
+
+        th:last-child {
+            border-top-left-radius: 10px;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 1em;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.3s ease;
+        }
+
+        .student-count {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .gap-high {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .gap-medium {
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .gap-low {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>نظام إدارة الطلاب</h1>
+            <p>عرض بيانات الطلاب المسجلين</p>
+        </div>
+        
+        <div class="content">
+            <?php
+            $students = [
+                [
+                    'stdNo' => '20003',
+                    'stdName' => 'Ahmed Ali',
+                    'stdEmail' => 'ahmed@gmail.com',
+                    'stdGAP' => 88.7
+                ],
+                [
+                    'stdNo' => '30304',
+                    'stdName' => 'Mona Khalid',
+                    'stdEmail' => 'mona@gmail.com',
+                    'stdGAP' => 78.5
+                ],
+                [
+                    'stdNo' => '10002',
+                    'stdName' => 'Bilal Hmaza',
+                    'stdEmail' => 'bilal@gmail.com',
+                    'stdGAP' => 98.7
+                ],
+                [
+                    'stdNo' => '10005',
+                    'stdName' => 'Said Ali',
+                    'stdEmail' => 'said@gmail.com',
+                    'stdGAP' => 98.7
+                ],
+                [
+                    'stdNo' => '10007',
+                    'stdName' => 'Mohammed ahmed',
+                    'stdEmail' => 'mohamed@gmail.com',
+                    'stdGAP' => 98.7
+                ]
+            ];
+            ?>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>رقم الطالب</th>
+                            <th>الاسم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>المعدل التراكمي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($students as $index => $student): ?>
+                            <tr>
+                                <td><?php echo $index + 1; ?></td>
+                                <td><?php echo htmlspecialchars($student['stdNo']); ?></td>
+                                <td><?php echo htmlspecialchars($student['stdName']); ?></td>
+                                <td><?php echo htmlspecialchars($student['stdEmail']); ?></td>
+                                <td class="<?php 
+                                    if ($student['stdGAP'] >= 90) echo 'gap-high';
+                                    elseif ($student['stdGAP'] >= 70) echo 'gap-medium';
+                                    else echo 'gap-low';
+                                ?>">
+                                    <?php echo number_format($student['stdGAP'], 1); ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="student-count">
+                عدد الطلاب: <?php echo count($students); ?>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
